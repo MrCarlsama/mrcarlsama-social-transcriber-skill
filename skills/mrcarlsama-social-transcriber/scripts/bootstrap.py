@@ -20,7 +20,7 @@ from preflight import run_check
 
 def install_playwright_chromium() -> dict:
     command = [sys.executable, "-m", "playwright", "install", "chromium"]
-    result = subprocess.run(command, text=True, capture_output=True)
+    result = subprocess.run(command, text=True, encoding="utf-8", errors="replace", capture_output=True)
     return {
         "command": command,
         "ok": result.returncode == 0,

@@ -82,7 +82,7 @@ def run_check() -> dict:
     ffmpeg_version = None
     ffmpeg_bin = shutil.which("ffmpeg")
     if ffmpeg_bin:
-        result = subprocess.run([ffmpeg_bin, "-version"], text=True, capture_output=True)
+        result = subprocess.run([ffmpeg_bin, "-version"], text=True, encoding="utf-8", errors="replace", capture_output=True)
         ffmpeg_version = (result.stdout.splitlines() or [""])[0]
 
     ok = all(checks.values())
