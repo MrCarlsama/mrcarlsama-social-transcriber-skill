@@ -35,7 +35,7 @@ def extract_audio(source: Path, target: Path) -> Path:
         "pcm_s16le",
         str(target),
     ]
-    result = subprocess.run(command, text=True, capture_output=True)
+    result = subprocess.run(command, text=True, encoding="utf-8", errors="replace", capture_output=True)
     if result.returncode != 0:
         raise RuntimeError((result.stderr or "ffmpeg failed").strip())
     if not target.exists() or target.stat().st_size == 0:

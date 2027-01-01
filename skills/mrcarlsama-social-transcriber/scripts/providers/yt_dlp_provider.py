@@ -32,7 +32,7 @@ class VideoInfo:
 
 
 def _run_json(command: list[str]) -> dict:
-    result = subprocess.run(command, text=True, capture_output=True)
+    result = subprocess.run(command, text=True, encoding="utf-8", errors="replace", capture_output=True)
     if result.returncode != 0:
         raise ProviderError((result.stderr or result.stdout or "yt-dlp failed").strip())
     try:
@@ -130,7 +130,7 @@ def _download(url: str, output_dir: Path, cookie_file: Path | None) -> Path:
         template,
         url,
     ]
-    result = subprocess.run(command, text=True, capture_output=True)
+    result = subprocess.run(command, text=True, encoding="utf-8", errors="replace", capture_output=True)
     if result.returncode != 0:
         raise ProviderError((result.stderr or result.stdout or "yt-dlp download failed").strip())
 
